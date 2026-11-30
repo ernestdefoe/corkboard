@@ -78,7 +78,7 @@ class CalendarFeed extends Handler
 
     private function escape(string $text): string
     {
-        return str_replace(["\\", ';', ',', "\r\n", "\n"], ['\\\\', '\;', '\\,', '\\n', '\\n'], $text);
+        return str_replace(['\\', ';', ',', "\r\n", "\n"], ['\\\\', '\;', '\\,', '\\n', '\\n'], $text);
     }
 
     /** Lines longer than 75 octets are folded (RFC 5545). */

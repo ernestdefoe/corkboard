@@ -2,9 +2,9 @@
 
 namespace ErnestDefoe\Corkboard;
 
+use ErnestDefoe\Corkboard\Job\SendPush;
 use Flarum\Group\Group;
 use Flarum\User\User;
-use ErnestDefoe\Corkboard\Job\SendPush;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Queue\Queue;
 use Illuminate\Database\Connection;

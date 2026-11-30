@@ -5,9 +5,9 @@ namespace ErnestDefoe\Corkboard\Api;
 use ErnestDefoe\Corkboard\Access;
 use ErnestDefoe\Corkboard\Settings;
 use ErnestDefoe\Corkboard\Templates;
-use Flarum\Locale\TranslatorInterface;
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
+use Flarum\Locale\TranslatorInterface;
 
 /** What the forum frontend needs to know before a board loads: what the viewer may do, and the visibility choices. */
 class ForumFields

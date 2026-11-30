@@ -39,6 +39,7 @@ class Discussions
         if (! $lock->get()) {
             throw Refusal::because('busy');
         }
+
         try {
             return $this->create($card->refresh(), $actor, $request);
         } finally {

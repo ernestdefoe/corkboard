@@ -180,6 +180,7 @@ class Cards
         if ($value === null || $value === '') {
             return null;
         }
+
         try {
             return Carbon::parse((string) $value)->utc();
         } catch (\Carbon\Exceptions\InvalidFormatException) {
