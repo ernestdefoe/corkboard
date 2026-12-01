@@ -17,7 +17,7 @@ parameters:
         - src/Widget
     ignoreErrors:
         -
-            message: '#Ernestdefoe\\PageBuilder\\Extend\\PageBuilderBlock#'
+            message: '#ErnestDefoe\\PageBuilder\\Extend\\PageBuilderBlock#'
             path: extend.php
         # Same for ernestdefoe/projects (Projects only reaches it once its Integration is on).
         -

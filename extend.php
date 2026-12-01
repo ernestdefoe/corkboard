@@ -171,8 +171,8 @@ return [
         ])
         // My cards, Due soon and Board progress as Page Builder blocks.
         ->whenExtensionEnabled('ernestdefoe-page-builder', fn () => [
-            new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\Corkboard\Widget\MyCardsBlock::class),
-            new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\Corkboard\Widget\DueSoonBlock::class),
-            new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\Corkboard\Widget\ProgressBlock::class),
+            new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\Corkboard\Widget\MyCardsBlock::class),
+            new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\Corkboard\Widget\DueSoonBlock::class),
+            new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\Corkboard\Widget\ProgressBlock::class),
         ]),
 ];
