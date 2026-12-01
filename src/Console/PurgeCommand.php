@@ -3,8 +3,8 @@
 namespace ErnestDefoe\Corkboard\Console;
 
 use Carbon\Carbon;
-use Illuminate\Console\Command;
 use ErnestDefoe\Corkboard\Counters;
+use Illuminate\Console\Command;
 use Illuminate\Database\ConnectionInterface;
 
 /**

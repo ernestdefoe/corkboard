@@ -10,7 +10,7 @@ use Illuminate\Contracts\Cache\Repository as Cache;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
- * POST /api/corkboard/boards/{id}/moving   cardId|null: "Ana is moving this" to the team
+ * POST /api/corkboard/boards/{id}/moving   cardId|null: "Ana is moving this" to the team.
  *
  * A hint, so it's cheap to drop: past PER_WINDOW hints in WINDOW seconds a member's next ones are
  * left out quietly (still a 204, never a 429 the board would show), so a fidgety drag can't fill

@@ -58,6 +58,7 @@ class Outbox
         $actors = User::query()->whereIn('id', $all->pluck('actor_id')->filter()->unique())->get()->keyBy('id');
         $locale = $this->translator->getLocale();
         $sent = 0;
+
         try {
             foreach ($all->groupBy('user_id') as $userId => $items) {
                 $user = $users[$userId] ?? null;
@@ -135,6 +136,7 @@ class Outbox
             return false;
         }
         $boards = array_values(array_unique(array_column($lines, 'board')));
+
         try {
             $this->mailer->send(new DigestBlueprint($lines, count($boards) === 1 ? $boards[0] : null), $user);
 
