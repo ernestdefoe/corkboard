@@ -15,6 +15,7 @@ import CardModal from './CardModal';
 import ColumnModal from './ColumnModal';
 import { head } from './board/head';
 import { carriedKey, freeKey } from './board/keys';
+import { scrollStart } from '../../common/kit/rtl';
 
 export interface Filters {
   q: string;
@@ -86,9 +87,11 @@ export default class BoardPage extends Page {
     const tabs = (vnode.dom as HTMLElement).querySelector('.CorkboardColumnTabs') as HTMLElement | null;
     const tab = tabs?.querySelector('.is-active') as HTMLElement | null;
     if (tabs && tab && tabs.scrollWidth > tabs.clientWidth) {
-      if (tab.offsetLeft < tabs.scrollLeft) tabs.scrollLeft = tab.offsetLeft - 12;
-      else if (tab.offsetLeft + tab.offsetWidth > tabs.scrollLeft + tabs.clientWidth)
-        tabs.scrollLeft = tab.offsetLeft + tab.offsetWidth - tabs.clientWidth + 12;
+      // Rect deltas, not offsetLeft vs scrollLeft: scrollLeft runs negative on a right-to-left forum.
+      const r = tab.getBoundingClientRect();
+      const box = tabs.getBoundingClientRect();
+      if (r.left < box.left) tabs.scrollLeft -= box.left - r.left + 12;
+      else if (r.right > box.right) tabs.scrollLeft += r.right - box.right + 12;
     }
     if (this.focusId) {
       const el = (vnode.dom as HTMLElement).querySelector(`[data-ck-card="${this.focusId}"]`) as HTMLElement | null;
@@ -252,7 +255,7 @@ export default class BoardPage extends Page {
     const strip = e.target as HTMLElement;
     const first = strip.querySelector('.CorkboardColumn') as HTMLElement | null;
     if (!first) return;
-    const i = Math.round(strip.scrollLeft / (first.offsetWidth + 10));
+    const i = Math.round(scrollStart(strip) / (first.offsetWidth + 10));
     if (i !== this.activeColumn) {
       this.activeColumn = i;
       m.redraw();

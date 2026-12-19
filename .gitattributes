@@ -3,3 +3,5 @@
 /phpstan.neon export-ignore
 /screenshots export-ignore
 /CLAUDE.md export-ignore
+/bin/kit export-ignore
+/kit.lock export-ignore

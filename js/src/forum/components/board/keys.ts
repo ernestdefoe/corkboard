@@ -1,6 +1,7 @@
 import { tx, type SlimCard } from '../../util';
 import type BoardPage from '../BoardPage';
 import { sort, type Column } from '../BoardState';
+import { arrowStep } from '../../../common/kit/rtl';
 
 /** Where the focused card stands: its column's index and the cards shown with it. */
 export interface KeyPlace {
@@ -21,7 +22,7 @@ export function carriedKey(page: BoardPage, e: KeyboardEvent, card: SlimCard, co
     page.carry(card, column, j > i ? list[j].id : j > 0 ? list[j - 1].id : null);
   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
-    const to = columns[ci + (e.key === 'ArrowLeft' ? -1 : 1)];
+    const to = columns[ci + arrowStep(e.key)];
     if (!to) return;
     const there = s.columnCards(to.id).filter((c) => page.matches(c));
     const pos = Math.min(i, there.length);
@@ -80,7 +81,8 @@ export function freeKey(page: BoardPage, e: KeyboardEvent, card: SlimCard, colum
     if (next) page.focusId = next.id;
   } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
-    for (let k = ci + (e.key === 'ArrowLeft' ? -1 : 1); k >= 0 && k < columns.length; k += e.key === 'ArrowLeft' ? -1 : 1) {
+    const step = arrowStep(e.key);
+    for (let k = ci + step; k >= 0 && k < columns.length; k += step) {
       const there = s.columnCards(columns[k].id).filter((c) => page.matches(c));
       if (there.length) {
         page.focusId = there[Math.min(i, there.length - 1)].id;
